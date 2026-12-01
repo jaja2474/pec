@@ -1,0 +1,2 @@
+# pec
+Personal Expenses Calculator

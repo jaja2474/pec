@@ -17,7 +17,8 @@ while True:
     print("[3] View Balance")
     print("[4] Delete Expense")
     print("[5] Edit Expense")
-    print("[6] Exit")
+    print("[6] Add/Edit Budget")
+    print("[7] Exit")
 
     while True:
         try:
@@ -27,7 +28,7 @@ while True:
         except ValueError:
             print("Invalid input, Please enter a number of your choice below")
 
-    choices = [1,2,3,4,5,6]
+    choices = [1,2,3,4,5,6,7]
 
     if choice in choices:
         if choice == 1:
@@ -154,6 +155,27 @@ while True:
                     print(f"\"{expense_name[index]}\" in your list is addedd2 successfully!")
                     print(f"Your new total expenses is: ₱{new_total_expenses:.2f}")
 
+        elif choice == 6:
+            print("--------------------------------")
+            print(" [1] Add Budget")
+            print(" [2] Edit Budget")
+
+            choices = [1,2]
+
+            choice = int(input("Enter your choice: "))
+
+            if choice == 1:
+                new_budget = float(input("Enter the amount to add to your budget: ₱ "))
+                budget = budget + new_budget
+                print("Your entered amount has been added to your budgert.")
+                continue
+
+            else:
+                edit_budget = float(input("Enter the amount to edit your budget ₱ ")) 
+                budget = edit_budget
+                print("Your budget amount has been edited.")
+                continue
+ 
         else:
             print("Thank you for using Personal Expense Calculator!")
             break

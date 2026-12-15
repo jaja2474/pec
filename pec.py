@@ -41,9 +41,18 @@ while True:
                     print("Invalid input, Please eneter a number: ")
 
             if 0 < amount <= budget - total_expense:
+
+                while True:
+                    name = input("Enter expense name: ").strip().lower()
+
+                    if name:
+                        break
+                    else:
+                        print("Expense name cannot be empty. Try again.")
+
                 expense_amount.append(amount)
-                expense_name.append(input("Enter expense name: ").strip().lower())
                 total_expense += amount
+                expense_name.append(name)
                 print("Expense added successfully!")
 
             else:
@@ -133,8 +142,17 @@ while True:
                         index = expense_number - 1
                         old_amount = expense_amount[index]
 
-                        new_expense_name = input("Enter new expense name: ").strip().lower()
-                        
+                        while True:
+                            
+                            new_expense_name = input("Enter new expense name: ").strip().lower()
+
+                            if new_expense_name:
+                                break
+
+                            else:
+                                print("Expense name cannot be empty.")
+                                continue
+
                         while True:
                             try:
                                 new_expense_amount = float(input ("Enter new amount: ₱"))
@@ -146,14 +164,21 @@ while True:
 
                     else:
                         print("No recorded expenses.")
+                        continue
 
                     available_balance = budget - (total_expense - old_amount)
                     new_total_expenses = total_expense - old_amount + new_expense_amount
-                    expense_name[index] = new_expense_name
-                    expense_amount[index] = new_expense_amount
-                    total_expense = total_expense - old_amount + new_expense_amount
-                    print(f"\"{expense_name[index]}\" in your list is addedd2 successfully!")
-                    print(f"Your new total expenses is: ₱{new_total_expenses:.2f}")
+
+                    if 0 < new_expense_amount <= available_balance:
+                        expense_name[index] = new_expense_name
+                        expense_amount[index] = new_expense_amount
+                        total_expense = total_expense - old_amount + new_expense_amount
+
+                        print(f"\"{expense_name[index]}\" in your list is addedd successfully!")
+                        print(f"Your new total expenses is: ₱{new_total_expenses:.2f}")
+
+                    else:
+                         print("Invalid amount or insufficient balance!")
 
         elif choice == 6:
             print("--------------------------------")
@@ -165,16 +190,27 @@ while True:
             choice = int(input("Enter your choice: "))
 
             if choice == 1:
-                new_budget = float(input("Enter the amount to add to your budget: ₱ "))
-                budget = budget + new_budget
-                print("Your entered amount has been added to your budgert.")
-                continue
+                while True:
+                    new_budget = float(input("Enter the amount to add to your budget: ₱ "))
+                    if new_budget > 0:
+
+                        budget = budget + new_budget
+                        print("Your entered amount has been added to your budget.")
+                        break
+
+                    else:
+                        print("Please enter an amount greater than zero.")
+                        continue
 
             else:
                 edit_budget = float(input("Enter the amount to edit your budget ₱ ")) 
-                budget = edit_budget
-                print("Your budget amount has been edited.")
-                continue
+                if edit_budget >= total_expense:
+                    budget = edit_budget
+                    print("Your budget amount has been edited.")
+                    continue
+
+                else:
+                    print("Your budget cannot be lower than your total expenses.")
  
         else:
             print("Thank you for using Personal Expense Calculator!")
